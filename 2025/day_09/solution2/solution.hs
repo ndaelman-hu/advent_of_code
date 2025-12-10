@@ -6,14 +6,17 @@ main = do
   inp <- parseFromFile rows "input.test.txt"
   case inp of
     Left e -> print e
-    Right r -> print $ filter (>0) [filtByLink x y c|x<-r, y<-r, c<-r]
+    Right r -> print . maximum . f $ multElem snd (multElem fst r)
 
-filtByLink :: (Int, Int) -> (Int, Int) -> (Int, Int) -> Int
-filtByLink x y c
-  | fst x == fst c && snd y >= snd c = form
-  | snd y == snd c && fst x >= fst c = form
-  | otherwise = 0
-  where form = dist (fst x) (fst y) * dist (snd x) (snd y)
+f :: [(Int, Int)] -> [Int]
+f ts = zipWith (*) (allDist xs) (allDist ys)
+  where (xs, ys) = unzip ts
+
+allDist :: [Int] -> [Int]
+allDist xs = [dist x|x<-xs] <*> xs
+
+multElem :: (Eq a, Eq b) => (a -> b) -> [a] -> [a]
+multElem f xs = [x|x<-xs, (length . filter (\y -> f y == f x) $ xs) > 1] 
 
 dist :: Int -> Int -> Int
 dist x y = abs (x-y) + 1
