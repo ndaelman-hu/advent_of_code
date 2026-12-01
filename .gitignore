@@ -31,3 +31,9 @@ cabal.project.local*
 # OS files
 .DS_Store
 Thumbs.db
+# Agent settings, direnv
+.claude/
+.direnv/
+
+# Personal puzzle inputs stay local from 2026 on (the author asks not to publish them); examples are kept.
+2026/**/input.txt

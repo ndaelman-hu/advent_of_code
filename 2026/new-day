@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# new-day NN: create day_NN from template/ and add its two executables (dNNs1, dNNs2) to aoc2026.cabal.
+set -euo pipefail
+cd "$(dirname "$0")"
+[[ "${1:-}" =~ ^[0-9]{1,2}$ ]] || { echo "usage: ./new-day NN" >&2; exit 2; }
+nn=$(printf '%02d' "$((10#$1))")
+dir="day_$nn"
+[[ -e "$dir" ]] && { echo "$dir exists already" >&2; exit 1; }
+mkdir "$dir"
+for f in Common.hs solution1.hs solution2.hs; do
+  sed "s/NN/$nn/g" "template/$f" >"$dir/$f"
+done
+touch "$dir/input.txt" "$dir/input.test.txt"
+for part in 1 2; do
+  cat >>aoc2026.cabal <<STANZA
+
+executable d${nn}s${part}
+    import:         shared
+    main-is:        solution${part}.hs
+    other-modules:  Common
+    hs-source-dirs: $dir
+    build-depends:  aoc2026
+STANZA
+done
+echo "created $dir: paste the puzzle input into $dir/input.txt and the example into $dir/input.test.txt"
+echo "run:  cabal run d${nn}s1   |   cabal run d${nn}s1 -- $dir/input.test.txt"
