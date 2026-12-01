@@ -31,3 +31,6 @@ cabal.project.local*
 # OS files
 .DS_Store
 Thumbs.db
+# Agent settings, direnv
+.claude/
+.direnv/
