@@ -1,0 +1,2 @@
+-- Lets cabal find the package from inside a day folder too.
+packages: .

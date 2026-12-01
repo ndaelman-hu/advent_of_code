@@ -8,8 +8,10 @@ module AoC
   ) where
 
 import Data.Grid (Grid, fromLists)
+import System.Directory (doesFileExist)
 import System.Environment (getArgs)
 import System.Exit (exitFailure)
+import System.FilePath (takeFileName)
 import System.IO (hPrint, stderr)
 import Text.Parsec
 import Text.Parsec.String (Parser, parseFromFile)
@@ -22,9 +24,11 @@ import Text.Parsec.String (Parser, parseFromFile)
 run :: Show b => FilePath -> Parser a -> (a -> b) -> IO ()
 run def parser solve = do
   args <- getArgs
+  -- The default is relative to the year folder; inside the day folder, the bare file name is used instead.
+  here <- doesFileExist def
   let file = case args of
         (f : _) -> f
-        [] -> def
+        [] -> if here then def else takeFileName def
   parsed <- parseFromFile (parser <* eof) file
   case parsed of
     Left e -> hPrint stderr e >> exitFailure

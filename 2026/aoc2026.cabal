@@ -12,6 +12,7 @@ common shared
 library
     import:          shared
     hs-source-dirs:  lib
+    build-depends:   directory, filepath
     exposed-modules: AoC
                      Data.Grid
                      Data.Grid.Convolution

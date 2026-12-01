@@ -2,6 +2,7 @@
 module Common where
 
 import AoC
+import Text.Parsec
 
 type Input = [Int]
 
