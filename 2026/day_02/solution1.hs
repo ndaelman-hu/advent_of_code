@@ -1,16 +1,16 @@
+import Data.Maybe (mapMaybe)
+
 main :: IO ()
 main = do
  contents <- fmap lines . readFile $ "input.txt"
- print . foldl (\x y -> x + compDist x y) 0 . map toMod . head $ contents
+ let converted = mapMaybe (`lookup` colourTable) . head $ contents
+ print . foldl acrueDist 0 $ converted
+
+acrueDist :: Int -> Int -> Int
+acrueDist s e = s + compDist s e
 
 compDist :: Int -> Int -> Int
 compDist s e = let d = (e - s) `mod` 6
  in if d == 0 then 6 else d 
 
-toMod :: Char -> Int
-toMod 'r' = 0
-toMod 'o' = 1
-toMod 'y' = 2
-toMod 'g' = 3
-toMod 'b' = 4
-toMod 'v' = 5
+colourTable = zip ['r','o','y','g','b','v'] [0..6]
