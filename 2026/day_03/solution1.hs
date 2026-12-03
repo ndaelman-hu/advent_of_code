@@ -2,7 +2,7 @@ import Data.List (findIndices,tails)
 
 main :: IO ()
 main = do
-  contents <- readFile $ "input.test1.txt"
+  contents <- readFile $ "input.test4.txt"
   let parsedContents = init . tails . toCoord . lines $ contents 
   print . map (\xs -> solution (head xs) (tail xs)) $ parsedContents
 
@@ -20,6 +20,5 @@ downSect  = interSection (\x y -> fst x == fst y && snd x <  snd y) -- conventio
 
 toCoord :: [[Char]] -> [(Int,Int)]
 toCoord cs = let
-  xs = findIndices (=='#') <$> cs -- [[Int]]
-  ys = findIndices (/=[]) xs   -- [Int]
-  in [(xx,y) | x <- xs, xx <- x, y <- ys]
+  xss = findIndices (=='#') <$> cs -- [[Int]]
+  in concat $ zipWith (\as b -> [(a,b) | a <- as]) xss [0..] 
