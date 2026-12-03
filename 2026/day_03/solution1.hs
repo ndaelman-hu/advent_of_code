@@ -2,7 +2,7 @@ import Data.List (findIndices,tails)
 
 main :: IO ()
 main = do
-  contents <- readFile $ "input.test4.txt"
+  contents <- readFile $ "input.test10.txt"
   let parsedContents = init . tails . toCoord . lines $ contents 
   print . map (\xs -> solution (head xs) (tail xs)) $ parsedContents
 
